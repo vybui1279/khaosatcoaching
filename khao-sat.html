@@ -502,9 +502,12 @@
     </div>
   </div>
 
+  <!-- HIDDEN IFRAME FOR FORM SUBMISSION -->
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
   <!-- MAIN FORM -->
   <main class="survey-main">
-    <form id="surveyForm" novalidate>
+    <form id="surveyForm" action="https://script.google.com/macros/s/AKfycby7bk8CvICvfxxYTtNTBXiDPsoHjj2BUSoUXIWkQuH5M8Q_8uOpNvqiy7mhXPMfQn_r/exec" method="POST" target="hidden_iframe">
 
       <!-- I. ĐỊNH VỊ & KHÁCH HÀNG -->
       <div class="section-divider first reveal-card">
@@ -750,18 +753,24 @@
     }, { threshold: 0.07, rootMargin: '0px 0px -36px 0px' });
     revealEls.forEach(el => obs.observe(el));
 
-    // Submit
-    document.getElementById('surveyForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('submitBtn');
-      btn.textContent = '✦  Đang gửi…';
-      btn.disabled = true;
-      setTimeout(() => {
+    // Submit via hidden iframe (100% foolproof for Google Apps Script)
+    let submitted = false;
+    
+    document.getElementById('hidden_iframe').addEventListener('load', function() {
+      if (submitted) {
         document.getElementById('submitState').style.display = 'none';
         const ty = document.getElementById('thankYouState');
         ty.classList.add('visible');
         document.getElementById('completionWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 1200);
+      }
+    });
+
+    document.getElementById('surveyForm').addEventListener('submit', function(e) {
+      // Do not prevent default, let the browser submit to the iframe
+      submitted = true;
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = '✦  Đang gửi…';
+      btn.disabled = true;
     });
   </script>
 </body>

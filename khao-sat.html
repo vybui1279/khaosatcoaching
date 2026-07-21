@@ -362,6 +362,26 @@
     }
     textarea:focus + .char-count { color: var(--gold-dark); }
 
+    .short-input {
+      width: 100%;
+      background: var(--cream);
+      border: 1.5px solid rgba(45,36,25,0.13);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text-dark);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      outline: none;
+    }
+    .short-input::placeholder { color: rgba(90,74,58,0.38); font-style: italic; }
+    .short-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(223,175,78,0.11);
+      background: white;
+    }
+
     /* ---- COMPLETION ---- */
     .completion-wrap {
       margin-top: 60px;
@@ -509,8 +529,21 @@
   <main class="survey-main">
     <form id="surveyForm" action="https://script.google.com/macros/s/AKfycby7bk8CvICvfxxYTtNTBXiDPsoHjj2BUSoUXIWkQuH5M8Q_8uOpNvqiy7mhXPMfQn_r/exec" method="POST" target="hidden_iframe">
 
+      <!-- THÔNG TIN CÁ NHÂN -->
+      <div class="question-card reveal-card" style="margin-top: 0;">
+        <h3 class="question-title" style="margin-bottom: 16px;">Thông Tin Cá Nhân</h3>
+        <div class="answer-area" style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 200px;">
+            <input type="text" id="fullname" name="fullname" class="short-input" placeholder="Họ và tên của bạn *" required aria-label="Họ và tên">
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <input type="text" id="dob" name="dob" class="short-input" placeholder="Ngày sinh (DD/MM/YYYY) *" required aria-label="Ngày sinh">
+          </div>
+        </div>
+      </div>
+
       <!-- I. ĐỊNH VỊ & KHÁCH HÀNG -->
-      <div class="section-divider first reveal-card">
+      <div class="section-divider reveal-card">
         <span class="divider-roman">I</span>
         <span class="divider-line"></span>
         <h2 class="divider-title">Định Vị &amp; Khách Hàng</h2>
